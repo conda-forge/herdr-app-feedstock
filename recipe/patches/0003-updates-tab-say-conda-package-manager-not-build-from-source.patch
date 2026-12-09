@@ -6,34 +6,33 @@ Subject: [PATCH] settings: say a conda package manager installed it, not a
 
 This feedstock only produces conda-forge packages. Such builds have no
 self-updates by design: the package manager owns the files and updates
-them. The Updates tab called them "a build from source"; this patch
+them. The Updates tab said they update with git; this patch
 only clarifies the correct mechanism for the user, in both rows.
 ---
  defaults/frame/settings/main.js | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/defaults/frame/settings/main.js b/defaults/frame/settings/main.js
-index 6260d47..15ead74 100644
+index ebc9718..77b3952 100644
 --- a/defaults/frame/settings/main.js
 +++ b/defaults/frame/settings/main.js
-@@ -1007,7 +1007,7 @@ export default class Settings extends View {
-     const primary = (id, label, f) =>
-       div().id(id).px(12).py(5).rounded(7).cursor_pointer().bg(t.accent).text_color(t.accent_foreground).text_size(13).font_semibold().hover((s) => s.opacity(0.9)).on_click(f).child(label);
-     const app = !u.app.updates
--      ? ["A build from source: it updates with git, not here.", null]
-+      ? ["Installed via a conda package manager: update it there.", null]
-       : u.app.ready
-         ? [`${u.app.ready} is ready. Restart to switch now; it also switches when you quit.`, primary("st-app-update", "Restart to update", () => run("app.update"))]
-         : [result, check("st-check-app")];
-@@ -1022,7 +1022,7 @@ export default class Settings extends View {
-             ? [`${c.ready} is ready. Your terminals keep running through it.`, primary("st-core-update", "Update herdr-core", () => run("app.update_core"))]
-             : u.checks
-               ? [result, check("st-check-core")]
--              : ["Not checked: a build from source looks for no updates.", null];
-+              : ["Installed via a conda package manager: update it there.", null];
-     return v_flex().w_full().gap(26)
-       .child(this.group(t, "Herdr", [
-         this.row(t, `Herdr ${u.app.version}`, app[0], h_flex().max_w_full().flex_wrap().gap(8)
+@@ -1016,7 +1016,7 @@ export default class Settings extends View {
+     if (u.off_because) {
+       app = [disabled, null];
+     } else if (!a.updates) {
+-      app = ["This build updates with git.", null];
++      app = ["Installed via a conda package manager: update it there.", null];
+     } else if (a.downloading) {
+       app = [a.available ? `Downloading ${a.available}…` : "Downloading…", null];
+     } else if (a.available || a.error) {
+@@ -1039,7 +1039,7 @@ export default class Settings extends View {
+               ? [`${c.ready} is available. Your terminals keep running through the update.`, primary("st-core-update", "Update herdr-core", () => run("app.update_core"))]
+               : checks
+                 ? [null, null]
+-                : ["This build does not check for new core releases.", null];
++                : ["Installed via a conda package manager: update it there.", null];
+ 
+     const descriptions = {
+       auto: "Checks hourly and installs downloaded updates when you quit or restart.",
 -- 
 2.43.0
-
